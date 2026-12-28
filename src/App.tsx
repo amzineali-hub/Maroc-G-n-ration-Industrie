@@ -23,6 +23,7 @@ import {
 } from './components/ExtraPagesView';
 import { ProformaModal } from './components/ProformaModal';
 import { AssistantWidget } from './components/AssistantWidget';
+import { PromoBadge } from './components/PromoBadge';
 import { Footer } from './components/Footer';
 
 function getInitialLang(): Lang {
@@ -215,6 +216,11 @@ export default function App() {
         lang={lang}
         initialMachine={quoteMachine}
         onClose={() => setQuoteModalOpen(false)}
+      />
+
+      <PromoBadge
+        lang={lang}
+        onOpenQuote={() => handleOpenProforma(null)}
       />
 
       <AssistantWidget
