@@ -1,0 +1,6 @@
+{
+  "name": "Maroc Génération Industrie",
+  "description": "Distributeur et intégrateur de machines industrielles haute précision (CNC Router, Fiber Laser, CO2, Plasma, Bois & Béton) au Maroc. Showroom à Casablanca.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
