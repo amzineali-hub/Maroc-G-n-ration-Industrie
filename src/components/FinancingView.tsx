@@ -19,6 +19,7 @@ interface FinancingViewProps {
 const TEXT = {
   fr: {
     title: 'Financer mes machines',
+    subtitle: 'Conseils et Orientations',
     intro: 'Choisissez votre situation et le montant pour voir les pistes à étudier.',
     holder: 'Vous êtes',
     holders: ['Entreprise en activité (avec bilans)', 'Nouvelle entreprise (sans bilan)', 'Coopérative', 'Auto-entrepreneur'],
@@ -37,6 +38,7 @@ const TEXT = {
   },
   ar: {
     title: 'تمويل آلاتي',
+    subtitle: 'نصائح وتوجيهات',
     intro: 'اختاروا وضعيتكم والمبلغ لمعرفة المسارات التي يمكن دراستها.',
     holder: 'أنتم',
     holders: ['مقاولة نشيطة (بقوائم مالية)', 'مقاولة حديثة الإحداث (بدون قوائم مالية)', 'تعاونية', 'مقاول ذاتي'],
@@ -94,7 +96,10 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
 
   return (
     <div className="max-w-3xl mx-auto px-4 pt-32 sm:pt-40 lg:pt-48 pb-14">
-      <h1 className="font-display text-3xl font-bold mb-2">{t.title}</h1>
+      <h1 className="font-display text-3xl font-bold mb-2">
+        {t.title}
+        <span className="block">{t.subtitle}</span>
+      </h1>
       <p className="text-sm text-[#525A66] mb-6">{t.intro}</p>
       {machine && <p className="text-sm font-semibold mb-4">{machine.name[lang]}</p>}
 
