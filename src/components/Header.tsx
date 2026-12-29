@@ -64,7 +64,7 @@ export function Header({
   const isPathActive = (target: string) => pathname === target;
 
   const desktop3dBtn = (active: boolean) =>
-    `inline-flex items-center justify-center px-2.5 xl:px-3 py-1.5 rounded-md text-[13.5px] xl:text-[15px] font-display font-black tracking-tight whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer select-none ${
+    `inline-flex items-center justify-center px-1.5 min-[1340px]:px-2 min-[1600px]:px-3 py-1.5 rounded-md text-[12px] min-[1340px]:text-[12.5px] min-[1600px]:text-[14.5px] font-display font-black tracking-tight whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer select-none ${
       active
         ? 'bg-[#EA580C] text-white border border-[#9A3412] shadow-[0_4px_0_0_#7C2D12,0_6px_12px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 hover:bg-[#F97316] hover:shadow-[0_6px_0_0_#7C2D12] active:translate-y-[3px] active:shadow-[0_1px_0_0_#7C2D12]'
         : 'bg-[#FACC15] text-[#0F1115] border border-[#B45309] shadow-[0_4px_0_0_#92400E,0_6px_12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_6px_0_0_#C2410C,0_10px_16px_rgba(194,65,12,0.35)] active:translate-y-[3px] active:shadow-[0_1px_0_0_#92400E]'
@@ -72,7 +72,7 @@ export function Header({
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-[#0B0D11]/95 backdrop-blur-md border-b border-white/[0.08] text-white">
-      <div className="relative z-[70] max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[84px] sm:h-[96px] lg:h-[120px] flex items-center justify-end">
+      <div className="relative z-[70] max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-[84px] sm:h-[96px] lg:h-[120px] flex items-center justify-end">
         {/* Left: Large Square Overhanging Logo — always in foreground */}
         <a
           href="/"
@@ -172,7 +172,7 @@ export function Header({
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Menu"
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#B45309] bg-[#FACC15] text-[#0F1115] shadow-[0_3px_0_0_#92400E] active:translate-y-[2px] active:shadow-[0_1px_0_0_#92400E] transition-all cursor-pointer"
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#B45309] bg-[#FACC15] text-[#0F1115] shadow-[0_3px_0_0_#92400E] active:translate-y-[2px] active:shadow-[0_1px_0_0_#92400E] transition-all cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5 stroke-[2.5]" /> : <Menu className="w-5 h-5 stroke-[2.5]" />}
             </button>
@@ -181,7 +181,7 @@ export function Header({
           {/* Bottom-right navigation row: Exact 9 Yellow 3D Relief Buttons */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex w-full items-center justify-end gap-1.5 xl:gap-2 pb-1"
+            className="hidden xl:flex w-full items-center justify-end gap-1 min-[1600px]:gap-2 pb-1"
           >
             {/* 1. CNC Machines (with exact 4-item 3D dropdown) */}
             <div
@@ -330,7 +330,7 @@ export function Header({
       {/* Yellow Modules Sidebar Drawer with Animated 3D Relief Buttons */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-x-0 top-full bottom-0 z-40 h-[calc(100vh-100%)]"
+          className="xl:hidden fixed inset-x-0 top-full bottom-0 z-40 h-[calc(100vh-100%)]"
           role="dialog"
           aria-modal="true"
           aria-label="Modules Navigation"
