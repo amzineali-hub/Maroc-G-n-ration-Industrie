@@ -76,6 +76,7 @@ export function ProductDetailView({
             </div>
 
             {/* Technical Specs Table */}
+            {machine.technicalSpecs.length > 0 && (
             <div className="bg-white border border-black/[0.08] rounded-lg p-6">
               <h2 className="font-display text-lg font-semibold text-[#0F1115] mb-4">
                 {t.productDetail.specifications}
@@ -113,6 +114,7 @@ export function ProductDetailView({
                 </div>
               </dl>
             </div>
+            )}
           </div>
 
           {/* Right Contiguous Purchase / Proforma Module */}

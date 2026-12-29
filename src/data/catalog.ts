@@ -5,6 +5,7 @@ import {
   IMPORTED_NEWS,
   IMPORTED_VECTORS,
 } from './importedArticles';
+import { EXTRA_MACHINES } from './importedExtra';
 import { HIDDEN_SKUS, PRICE_TO_CHECK_SKUS } from './hiddenProducts';
 
 export type MachineCategory =
@@ -210,7 +211,7 @@ export const MACHINE_CATEGORIES: Array<{
   },
 ];
 
-export const MACHINES: Machine[] = IMPORTED_MACHINES.filter((m) => !HIDDEN_SKUS.has(m.sku)).map(
+export const MACHINES: Machine[] = [...IMPORTED_MACHINES, ...EXTRA_MACHINES].filter((m) => !HIDDEN_SKUS.has(m.sku)).map(
   (m) => (PRICE_TO_CHECK_SKUS.has(m.sku) ? { ...m, basePriceMAD: null } : m)
 );
 
