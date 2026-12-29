@@ -37,7 +37,7 @@ const TEXT = {
     notice: `Orientation donnée à titre indicatif, vérifiée le ${FINANCING_CHECKED_ON}. L’accord et les conditions relèvent de la banque, de la société de leasing ou de l’organisme public. Nous ne percevons aucune commission sur les dossiers.`,
   },
   ar: {
-    title: 'تمويل آلاتي',
+    title: 'تمويل التجهيزات',
     subtitle: 'نصائح وتوجيهات',
     intro: 'اختاروا وضعيتكم والمبلغ لمعرفة المسارات التي يمكن دراستها.',
     holder: 'أنتم',

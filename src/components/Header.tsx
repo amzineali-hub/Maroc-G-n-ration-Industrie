@@ -396,7 +396,7 @@ export function Header({
                 },
                 {
                   key: 'financement',
-                  label: lang === 'ar' ? 'تمويل آلاتي' : 'Financement',
+                  label: lang === 'ar' ? 'تمويل التجهيزات' : 'Financement',
                   active: isPathActive('/financement'),
                   onClick: () => handleLinkClick('/financement'),
                 },
