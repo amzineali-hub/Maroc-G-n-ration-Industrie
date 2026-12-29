@@ -82,7 +82,7 @@ export function SeoManager({
       title =
         lang === 'ar'
           ? `تمويل الآلات الصناعية — ${SITE_CONFIG.brandName}`
-          : `Financer ma machine — ${SITE_CONFIG.brandName}`;
+          : `Financer mes machines — ${SITE_CONFIG.brandName}`;
     } else if (pathname === '/devis') {
       title =
         lang === 'ar'

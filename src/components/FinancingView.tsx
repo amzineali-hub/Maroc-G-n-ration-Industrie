@@ -7,6 +7,7 @@ import {
   FINANCING_DOCUMENTS,
   FINANCING_OPTIONS,
   FINANCING_SOURCE_URL,
+  type Holder,
 } from '../data/financing';
 
 interface FinancingViewProps {
@@ -17,11 +18,13 @@ interface FinancingViewProps {
 
 const TEXT = {
   fr: {
-    title: 'Financer ma machine',
-    intro: 'Répondez à 3 questions pour voir les pistes à étudier avec votre banque.',
+    title: 'Financer mes machines',
+    intro: 'Choisissez votre situation et le montant pour voir les pistes à étudier.',
+    holder: 'Vous êtes',
+    holders: ['Entreprise en activité (avec bilans)', 'Nouvelle entreprise (sans bilan)', 'Coopérative', 'Auto-entrepreneur'],
     amount: 'Montant du projet (MAD)',
     age: 'Âge de l’entreprise',
-    ages: ['Moins de 5 ans (ou en création)', '5 ans ou plus'],
+    ages: ['Moins de 5 ans', '5 ans ou plus'],
     revenue: 'Chiffre d’affaires annuel HT',
     revenues: ['10 MDH ou moins', 'Plus de 10 MDH'],
     results: 'Pistes à étudier',
@@ -29,15 +32,17 @@ const TEXT = {
     documents: 'Pièces souvent demandées',
     proforma: 'Préparer ma proforma',
     whatsapp: 'En parler sur WhatsApp',
-    source: 'Source des conditions Tamwilcom et Charte',
+    source: 'Source des conditions Tamwilcom, INDH et Charte',
     notice: `Orientation donnée à titre indicatif, vérifiée le ${FINANCING_CHECKED_ON}. L’accord et les conditions relèvent de la banque, de la société de leasing ou de l’organisme public. Nous ne percevons aucune commission sur les dossiers.`,
   },
   ar: {
-    title: 'تمويل آلتي',
-    intro: 'أجيبوا عن 3 أسئلة لمعرفة المسارات التي يمكن دراستها مع بنككم.',
+    title: 'تمويل آلاتي',
+    intro: 'اختاروا وضعيتكم والمبلغ لمعرفة المسارات التي يمكن دراستها.',
+    holder: 'أنتم',
+    holders: ['مقاولة نشيطة (بقوائم مالية)', 'مقاولة حديثة الإحداث (بدون قوائم مالية)', 'تعاونية', 'مقاول ذاتي'],
     amount: 'مبلغ المشروع (بالدرهم)',
     age: 'عمر المقاولة',
-    ages: ['أقل من 5 سنوات (أو في طور الإحداث)', '5 سنوات أو أكثر'],
+    ages: ['أقل من 5 سنوات', '5 سنوات أو أكثر'],
     revenue: 'رقم المعاملات السنوي دون رسوم',
     revenues: ['10 ملايين درهم أو أقل', 'أكثر من 10 ملايين درهم'],
     results: 'مسارات للدراسة',
@@ -45,10 +50,12 @@ const TEXT = {
     documents: 'وثائق تطلب عادة',
     proforma: 'إعداد الفاتورة الأولية',
     whatsapp: 'تواصلوا عبر واتساب',
-    source: 'مصدر شروط «تمويلكم» وميثاق الاستثمار',
+    source: 'مصدر شروط «تمويلكم» والمبادرة الوطنية وميثاق الاستثمار',
     notice: `توجيه على سبيل الإرشاد، تم التحقق منه بتاريخ ${FINANCING_CHECKED_ON}. قرار الموافقة وشروطها يعود للبنك أو شركة الليزينغ أو المؤسسة العمومية. لا نتقاضى أي عمولة على الملفات.`,
   },
 };
+
+const HOLDERS: Holder[] = ['company', 'new', 'cooperative', 'auto'];
 
 const fieldClass = 'w-full bg-white border border-black/15 rounded-md px-3 py-3 text-sm';
 
@@ -59,18 +66,28 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
   const [youngCompany, setYoungCompany] = useState(true);
   const [smallRevenue, setSmallRevenue] = useState(true);
 
+  const [holder, setHolder] = useState<Holder>('company');
+  const isCompany = holder === 'company';
+  // Une nouvelle entreprise ou un auto-entrepreneur est traité comme récent et de petite taille.
+  const profile = {
+    holder,
+    youngCompany: isCompany ? youngCompany : true,
+    smallRevenue: isCompany ? smallRevenue : true,
+  };
+
   const amount = Number(amountText);
   const options =
     amount > 0
-      ? FINANCING_OPTIONS.filter((o) => o.matches({ amount, youngCompany, smallRevenue }))
+      ? FINANCING_OPTIONS.filter((o) => o.matches({ ...profile, amount }))
       : [];
 
   const message = [
     lang === 'ar' ? 'مرحباً، أرغب في تمويل مشروع آلة.' : 'Bonjour, je souhaite financer un projet de machine.',
     machine ? `${machine.name[lang]} (${machine.sku})` : '',
     amount > 0 ? `${t.amount} : ${amount}` : '',
-    `${t.age} : ${t.ages[youngCompany ? 0 : 1]}`,
-    `${t.revenue} : ${t.revenues[smallRevenue ? 0 : 1]}`,
+    `${t.holder} : ${t.holders[HOLDERS.indexOf(holder)]}`,
+    isCompany ? `${t.age} : ${t.ages[youngCompany ? 0 : 1]}` : '',
+    isCompany ? `${t.revenue} : ${t.revenues[smallRevenue ? 0 : 1]}` : '',
   ]
     .filter(Boolean)
     .join('\n');
@@ -83,6 +100,12 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
 
       <div className="space-y-4 bg-white border border-black/[0.08] rounded-lg p-5 mb-8">
         <label className="block text-xs font-semibold space-y-1.5">
+          <span>{t.holder}</span>
+          <select className={fieldClass} value={holder} onChange={(e) => setHolder(e.target.value as Holder)}>
+            {HOLDERS.map((h, i) => <option key={h} value={h}>{t.holders[i]}</option>)}
+          </select>
+        </label>
+        <label className="block text-xs font-semibold space-y-1.5">
           <span>{t.amount}</span>
           <input
             type="number"
@@ -93,6 +116,8 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
             className={fieldClass}
           />
         </label>
+        {isCompany && (
+          <>
         <label className="block text-xs font-semibold space-y-1.5">
           <span>{t.age}</span>
           <select className={fieldClass} value={youngCompany ? 0 : 1} onChange={(e) => setYoungCompany(e.target.value === '0')}>
@@ -105,6 +130,8 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
             {t.revenues.map((label, i) => <option key={label} value={i}>{label}</option>)}
           </select>
         </label>
+          </>
+        )}
       </div>
 
       <h2 className="font-display text-xl font-semibold mb-3">{t.results}</h2>
@@ -123,7 +150,7 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
 
       <h2 className="font-display text-xl font-semibold mb-3">{t.documents}</h2>
       <ul className="list-disc ps-5 text-[13.5px] text-[#525A66] space-y-1 mb-8">
-        {FINANCING_DOCUMENTS[lang].map((d) => <li key={d}>{d}</li>)}
+        {FINANCING_DOCUMENTS[holder][lang].map((d) => <li key={d}>{d}</li>)}
       </ul>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">

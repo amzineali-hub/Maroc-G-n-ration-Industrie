@@ -176,7 +176,7 @@ export function Footer({ lang, onNavigate, onOpenQuote }: FooterProps) {
                   }}
                   className="hover:text-white transition-colors"
                 >
-                  {lang === 'ar' ? 'تمويل آلتي' : 'Financer ma machine'}
+                  {lang === 'ar' ? 'تمويل آلاتي' : 'Financer mes machines'}
                 </a>
               </li>
               <li>

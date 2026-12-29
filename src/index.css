@@ -75,3 +75,31 @@
     overflow: visible !important;
   }
 }
+
+/* Bouton Financement : halo et reflet en continu pour attirer l'œil. */
+.mgi-finance-cta {
+  position: relative;
+  overflow: hidden;
+  animation: mgi-finance-pulse 1.4s ease-in-out infinite;
+}
+.mgi-finance-cta::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: mgi-finance-shine 2.2s linear infinite;
+  pointer-events: none;
+}
+@keyframes mgi-finance-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.9), 0 0 8px 2px rgba(234, 88, 12, 0.7); transform: scale(1); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0), 0 0 20px 8px rgba(234, 88, 12, 0.9); transform: scale(1.06); }
+}
+@keyframes mgi-finance-shine {
+  0% { left: -60%; }
+  60%, 100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mgi-finance-cta, .mgi-finance-cta::after { animation: none; }
+}

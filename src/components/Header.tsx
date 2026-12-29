@@ -307,7 +307,7 @@ export function Header({
                 e.preventDefault();
                 handleLinkClick('/financement');
               }}
-              className={desktop3dBtn(isPathActive('/financement'))}
+              className={`${desktop3dBtn(true)} mgi-finance-cta`}
             >
               {lang === 'ar' ? 'التمويل' : 'Financement'}
             </a>
@@ -396,7 +396,7 @@ export function Header({
                 },
                 {
                   key: 'financement',
-                  label: lang === 'ar' ? 'تمويل آلتي' : 'Financement',
+                  label: lang === 'ar' ? 'تمويل آلاتي' : 'Financement',
                   active: isPathActive('/financement'),
                   onClick: () => handleLinkClick('/financement'),
                 },
@@ -413,7 +413,9 @@ export function Header({
                   type="button"
                   onClick={mod.onClick}
                   className={`group w-full flex items-center justify-between px-4 py-3.5 rounded-lg text-[19px] sm:text-[21px] font-display font-black tracking-tight transition-all duration-200 cursor-pointer select-none ${
-                    mod.active
+                    mod.key === 'financement' ? 'mgi-finance-cta ' : ''
+                  }${
+                    mod.active || mod.key === 'financement'
                       ? 'bg-[#EA580C] text-white border border-[#9A3412] shadow-[0_5px_0_0_#7C2D12,0_8px_16px_rgba(124,45,18,0.35)] hover:-translate-y-0.5 hover:bg-[#F97316] hover:shadow-[0_7px_0_0_#7C2D12,0_12px_20px_rgba(124,45,18,0.4)] active:translate-y-[4px] active:shadow-[0_1px_0_0_#7C2D12]'
                       : 'bg-[#FACC15] text-[#0F1115] border border-[#B45309] shadow-[0_5px_0_0_#92400E,0_8px_14px_rgba(15,17,21,0.22)] hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_7px_0_0_#C2410C,0_12px_20px_rgba(194,65,12,0.28)] active:translate-y-[4px] active:shadow-[0_1px_0_0_#92400E]'
                   }`}

@@ -13,6 +13,7 @@ import {
   Play,
   Layers,
   X,
+  Landmark,
 } from 'lucide-react';
 import {
   SITE_CONFIG,
@@ -178,6 +179,18 @@ export function HomeSections({
                         {SITE_CONFIG.phoneDisplay}
                       </span>
                     </span>
+                  </a>
+
+                  <a
+                    href="/financement"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/financement');
+                    }}
+                    className="mgi-finance-cta inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold bg-[#EA580C] text-white rounded-md border-2 border-white whitespace-nowrap"
+                  >
+                    <Landmark className="w-4 h-4" />
+                    <span>{lang === 'ar' ? 'تمويل آلاتي' : 'Financer mes machines'}</span>
                   </a>
                 </div>
               </div>
