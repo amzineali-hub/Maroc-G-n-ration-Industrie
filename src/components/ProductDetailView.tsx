@@ -85,7 +85,10 @@ export function ProductDetailView({
                     className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-2"
                   >
                     <dt className="sm:col-span-5 text-[#667080]">{spec.label[lang]}</dt>
-                    <dd className="sm:col-span-7 font-medium text-[#0F1115] tabular-nums">
+                    <dd
+                      dir={typeof spec.value === 'string' ? 'ltr' : undefined}
+                      className="sm:col-span-7 font-medium text-[#0F1115] tabular-nums rtl:text-end"
+                    >
                       {typeof spec.value === 'string' ? spec.value : spec.value[lang]}
                     </dd>
                   </div>
@@ -94,7 +97,7 @@ export function ProductDetailView({
                   <dt className="sm:col-span-5 text-[#667080]">
                     {lang === 'ar' ? 'التغذية الكهربائية' : 'Alimentation électrique'}
                   </dt>
-                  <dd className="sm:col-span-7 font-mono text-[#0F1115]">
+                  <dd dir="ltr" className="sm:col-span-7 font-mono text-[#0F1115] rtl:text-end">
                     {machine.electricalSupply}
                   </dd>
                 </div>
@@ -115,7 +118,7 @@ export function ProductDetailView({
             <div className="flex items-center gap-2 text-xs text-[#667080] mb-2">
               <span className="font-medium text-[#C2410C]">{categoryLabel}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono">{machine.sku}</span>
+              <span dir="ltr" className="font-mono">{machine.sku}</span>
               <span aria-hidden="true">·</span>
               <span>
                 {machine.inStockCasablanca ? t.catalog.inStock : t.catalog.onOrder}

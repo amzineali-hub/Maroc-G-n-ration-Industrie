@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Menu, X, Phone } from 'lucide-react';
-import { SITE_CONFIG, trackEvent, type Lang } from '../config/siteConfig';
+import { SITE_CONFIG, buildWhatsAppUrl, trackEvent, type Lang } from '../config/siteConfig';
 import { type CatalogFilterCategory } from '../data/catalog';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -92,26 +92,53 @@ export function Header({
 
         {/* Right: Utility Controls + Exact 9 3D Yellow Navigation Buttons */}
         <div className="w-full ps-[144px] sm:ps-[172px] lg:ps-[188px] min-w-0 flex flex-col items-end justify-center gap-2.5">
-          {/* Top-right utility row: Phone + FR|AR + 3D Quote CTA + Mobile Toggle */}
-          <div className="w-full flex items-center justify-end gap-3 sm:gap-4 lg:pb-2 lg:border-b lg:border-white/[0.08]">
+          {/* Top-right utility row: WhatsApp/Phone + FR|AR + 3D Quote CTA + Mobile Toggle */}
+          <div className="w-full flex items-center justify-end gap-2 sm:gap-4 lg:pb-2 lg:border-b lg:border-white/[0.08]">
             <a
-              href={SITE_CONFIG.phoneHref}
-              onClick={() => trackEvent('phone_click', { source: 'header_top' })}
-              className="hidden md:inline-flex items-center gap-1.5 text-sm font-mono font-bold text-[#FACC15] hover:text-white transition-colors whitespace-nowrap"
+              href={buildWhatsAppUrl(
+                lang === 'ar'
+                  ? `مرحباً ${SITE_CONFIG.brandName}، أرغب في التواصل معكم.`
+                  : `Bonjour ${SITE_CONFIG.brandName}, je souhaite obtenir des renseignements.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('whatsapp_click', { lang, source: 'header_top' })
+              }
+              title={lang === 'ar' ? 'تواصل عبر واتساب' : 'Contacter sur WhatsApp'}
+              aria-label={
+                lang === 'ar'
+                  ? `واتساب ${SITE_CONFIG.phoneDisplay}`
+                  : `WhatsApp ${SITE_CONFIG.phoneDisplay}`
+              }
+              className="inline-flex items-center gap-2 text-sm font-mono font-bold text-[#FACC15] hover:text-white transition-colors whitespace-nowrap shrink-0 group"
             >
-              <Phone className="w-4 h-4 text-[#FACC15]" />
-              <span dir="ltr">{SITE_CONFIG.phoneDisplay}</span>
+              <svg
+                viewBox="0 0 32 32"
+                aria-hidden="true"
+                className="w-10 h-10 shrink-0 drop-shadow-[0_3px_8px_rgba(37,211,102,0.45)] transition-transform duration-150 group-hover:scale-110"
+              >
+                <circle cx="16" cy="16" r="15" fill="#25D366" />
+                <path
+                  fill="#FFFFFF"
+                  d="M22.6 18.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4zM16 6.5c-5.2 0-9.5 4.2-9.5 9.5 0 1.8.5 3.5 1.4 4.9l-.9 3.4 3.5-.9c1.4.8 3 1.2 4.6 1.2 5.2 0 9.5-4.2 9.5-9.5S21.2 6.5 16 6.5zm0 17.3c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.1.5.6-2-.2-.3c-.8-1.3-1.3-2.8-1.3-4.3 0-4.3 3.5-7.8 7.8-7.8 4.3 0 7.8 3.5 7.8 7.8 0 4.3-3.5 7.5-8.1 7.5z"
+                />
+              </svg>
+              <Phone className="hidden md:block w-4 h-4 text-[#FACC15]" />
+              <span dir="ltr" className="hidden md:inline">
+                {SITE_CONFIG.phoneDisplay}
+              </span>
             </a>
 
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center text-sm font-extrabold text-white/70 border border-white/20 rounded-md overflow-hidden"
+              className="inline-flex items-center text-sm font-extrabold text-white/70 border border-white/20 rounded-md overflow-hidden shrink-0"
             >
               <button
                 type="button"
                 onClick={() => onLangChange('fr')}
-                className={`px-3 py-1 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-1 transition-colors cursor-pointer whitespace-nowrap ${
                   lang === 'fr'
                     ? 'bg-[#FACC15] text-[#0F1115] font-black'
                     : 'hover:text-white'
@@ -123,7 +150,7 @@ export function Header({
               <button
                 type="button"
                 onClick={() => onLangChange('ar')}
-                className={`px-3 py-1 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-1 transition-colors cursor-pointer whitespace-nowrap ${
                   lang === 'ar'
                     ? 'bg-[#FACC15] text-[#0F1115] font-black'
                     : 'hover:text-white'

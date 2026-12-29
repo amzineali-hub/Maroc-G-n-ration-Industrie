@@ -1,12 +1,26 @@
 export type Lang = 'fr' | 'ar';
 
-export type TrackEventName =
+export type TrackingEventName =
   | 'whatsapp_click'
   | 'phone_click'
   | 'quote_modal_open'
   | 'proforma_submitted'
+  | 'proforma_printed'
   | 'showroom_booking'
   | 'dxf_download';
+
+export type TrackEventName = TrackingEventName;
+
+export interface TrackingPayload {
+  brand?: string;
+  city?: string;
+  lang?: 'fr' | 'ar';
+  productSlug?: string;
+  productName?: string;
+  finalPriceMad?: number | null;
+  source?: string;
+  [key: string]: string | number | boolean | null | undefined;
+}
 
 export const PRICE_MULTIPLIER = 1.20;
 
@@ -75,9 +89,9 @@ export function formatPriceMAD(basePrice: number | null, lang: Lang = 'fr'): str
   if (finalPrice === null) {
     return lang === 'ar' ? 'السعر عند الطلب' : 'Prix sur demande';
   }
-  const formatted = finalPrice
+  const formatted = `\u2066${finalPrice
     .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}\u2069`;
   return lang === 'ar' ? `${formatted} درهم` : `${formatted} MAD`;
 }
 
@@ -92,20 +106,24 @@ declare global {
 }
 
 export function trackEvent(
-  eventName: TrackEventName,
-  payload: Record<string, unknown> = {}
+  eventName: TrackingEventName,
+  payload: TrackingPayload = {}
 ): void {
   if (typeof window === 'undefined') return;
+
   const entry = {
     event: eventName,
-    brand: SITE_CONFIG.brandName,
+    brand: payload.brand ?? SITE_CONFIG.brandName,
+    city: payload.city ?? SITE_CONFIG.city.fr,
     timestamp: new Date().toISOString(),
     ...payload,
   };
+
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(entry);
-  if (import.meta.env.DEV) {
-    console.info('[MGI Analytics]', eventName, entry);
+
+  if (import.meta.env?.DEV) {
+    console.info('[MGI Tracking]', entry);
   }
 }
 

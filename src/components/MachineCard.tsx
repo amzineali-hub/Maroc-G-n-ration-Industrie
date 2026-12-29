@@ -88,7 +88,7 @@ export function MachineCard({
         <div className="flex items-center gap-2 text-xs text-[#5A6270] mb-2">
           <span className="font-medium text-[#C2410C]">{categoryLabel}</span>
           <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">{machine.sku}</span>
+          <span dir="ltr" className="font-mono tabular-nums">{machine.sku}</span>
         </div>
 
         <h3 className="font-display text-lg font-semibold text-[#0F1115] leading-snug mb-1.5">
@@ -109,13 +109,13 @@ export function MachineCard({
         <dl className="space-y-2 py-3.5 border-y border-black/[0.07] text-[13px] mb-5">
           <div className="flex items-baseline justify-between gap-3">
             <dt className="text-[#667080] shrink-0">{t.catalog.workingArea}</dt>
-            <dd className="font-mono text-[#0F1115] font-medium tabular-nums text-end">
+            <dd dir="ltr" className="font-mono text-[#0F1115] font-medium tabular-nums text-end">
               {machine.workingArea}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-3">
             <dt className="text-[#667080] shrink-0">{t.catalog.power}</dt>
-            <dd className="text-[#0F1115] font-medium text-end truncate">
+            <dd dir="ltr" className="text-[#0F1115] font-medium text-end truncate">
               {machine.power}
             </dd>
           </div>

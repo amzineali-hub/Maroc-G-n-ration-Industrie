@@ -74,7 +74,7 @@ export function OccasionPageView({
                   />
                   <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent" />
                   <div className="absolute bottom-3 start-4 end-4 flex items-center justify-between text-xs text-white font-medium">
-                    <span className="font-mono tabular-nums">
+                    <span dir="ltr" className="font-mono tabular-nums">
                       {item.year} · {item.hoursUsed}
                     </span>
                     <span className="text-[#FACC15]">{item.condition[lang]}</span>
@@ -83,7 +83,7 @@ export function OccasionPageView({
 
                 <div className="p-6 flex flex-col flex-1">
                   <div className="text-xs text-[#667080] flex items-center gap-2 mb-1.5">
-                    <span className="font-mono text-[#C2410C] font-medium">{item.sku}</span>
+                    <span dir="ltr" className="font-mono text-[#C2410C] font-medium">{item.sku}</span>
                     <span aria-hidden="true">·</span>
                     <span>{item.warranty[lang]}</span>
                   </div>
@@ -97,13 +97,13 @@ export function OccasionPageView({
                       <dt className="text-[#667080]">
                         {lang === 'ar' ? 'مساحة العمل' : 'Zone utile'}
                       </dt>
-                      <dd className="font-mono text-[#0F1115]">{item.workingArea}</dd>
+                      <dd dir="ltr" className="font-mono text-[#0F1115]">{item.workingArea}</dd>
                     </div>
                     <div className="flex justify-between gap-2">
                       <dt className="text-[#667080]">
                         {lang === 'ar' ? 'التجهيز' : 'Configuration'}
                       </dt>
-                      <dd className="text-[#0F1115] text-end">{item.power}</dd>
+                      <dd dir="ltr" className="text-[#0F1115] text-end">{item.power}</dd>
                     </div>
                   </dl>
 
@@ -209,7 +209,7 @@ export function CncNewsPageView({
                 <div className="flex items-center gap-2 text-xs text-[#667080] mb-2">
                   <span className="font-medium text-[#C2410C]">{article.tag[lang]}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{article.date}</span>
+                  <span dir="ltr" className="font-mono tabular-nums">{article.date}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.readTime[lang]}</span>
                 </div>

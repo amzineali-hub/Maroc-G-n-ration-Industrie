@@ -243,11 +243,11 @@ export function HomeSections({
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 text-xs text-white/60 mb-0.5">
-                          <span className="font-mono text-[#FACC15] font-semibold tabular-nums">
+                          <span dir="ltr" className="font-mono text-[#FACC15] font-semibold tabular-nums">
                             0{heroIndex + 1} / 0{heroSlides.length}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span className="font-mono truncate">{activeSlide.workingArea}</span>
+                          <span dir="ltr" className="font-mono truncate">{activeSlide.workingArea}</span>
                           <span aria-hidden="true">·</span>
                           <span className="truncate">{activeSlide.powerHighlight[lang]}</span>
                         </div>
@@ -474,13 +474,13 @@ export function HomeSections({
                   >
                     <td className="py-4 px-4 font-semibold text-[#0F1115]">
                       <span className="block">{m.name[lang]}</span>
-                      <span className="font-mono text-[11px] text-[#667080] font-normal">
+                      <span dir="ltr" className="inline-block font-mono text-[11px] text-[#667080] font-normal">
                         {m.workingArea}
                       </span>
                     </td>
                     <td className="py-4 px-4 text-[#525A66]">{m.materials[lang]}</td>
                     <td className="py-4 px-4 font-mono text-[#0F1115] tabular-nums whitespace-nowrap">
-                      {m.power}
+                      <span dir="ltr" className="inline-block">{m.power}</span>
                     </td>
                     <td className="py-4 px-4 text-[#525A66]">{m.maxThickness[lang]}</td>
                     <td className="py-4 px-4 text-[#525A66]">{m.recommendedUse[lang]}</td>

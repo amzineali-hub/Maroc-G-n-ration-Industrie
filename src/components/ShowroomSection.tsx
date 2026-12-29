@@ -77,7 +77,7 @@ export function ShowroomSection({ lang }: ShowroomSectionProps) {
               <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F1115]/85 via-[#0F1115]/35 to-transparent" />
               <div className="absolute bottom-4 start-5 end-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/90">
                 <span>{SITE_CONFIG.address[lang]}</span>
-                <span className="font-mono text-[#FACC15]">{SITE_CONFIG.phoneDisplay}</span>
+                <span dir="ltr" className="font-mono text-[#FACC15]">{SITE_CONFIG.phoneDisplay}</span>
               </div>
             </div>
 

@@ -381,7 +381,7 @@ export function VectorLibraryView({
                 <dl className="space-y-1.5 text-xs text-[#525A66] py-3 border-y border-black/[0.07] mb-4">
                   <div className="flex justify-between gap-2">
                     <dt className="text-[#667080]">{t.vectorsPage.dimensions}</dt>
-                    <dd className="font-mono text-[#0F1115] tabular-nums">{file.dimensionsMm}</dd>
+                    <dd dir="ltr" className="font-mono text-[#0F1115] tabular-nums">{file.dimensionsMm}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="text-[#667080]">{t.vectorsPage.machine}</dt>
@@ -389,7 +389,7 @@ export function VectorLibraryView({
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="text-[#667080]">Formats</dt>
-                    <dd className="font-mono text-[#0F1115]">
+                    <dd dir="ltr" className="font-mono text-[#0F1115]">
                       {file.formats.join(' / ')}
                     </dd>
                   </div>
