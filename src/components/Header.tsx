@@ -86,7 +86,7 @@ export function Header({
           <img
             src="/assets/aistudio/LOGO_INDUSTRIE_dbec460f.png"
             alt={SITE_CONFIG.brandName}
-            className="w-[128px] h-[128px] sm:w-[152px] sm:h-[152px] lg:w-[168px] lg:h-[168px] object-contain block"
+            className="w-[76px] h-[76px] sm:w-[152px] sm:h-[152px] lg:w-[168px] lg:h-[168px] object-contain block"
           />
         </a>
 
@@ -301,6 +301,17 @@ export function Header({
               {lang === 'ar' ? 'الكتالوج' : 'Catalogue'}
             </button>
 
+            <a
+              href="/financement"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick('/financement');
+              }}
+              className={desktop3dBtn(isPathActive('/financement'))}
+            >
+              {lang === 'ar' ? 'التمويل' : 'Financement'}
+            </a>
+
             {/* 9. Contactez-Nous */}
             <a
               href="/contact"
@@ -382,6 +393,12 @@ export function Header({
                   label: lang === 'ar' ? 'الكتالوج' : 'Catalogue',
                   active: isCategoryActive('all'),
                   onClick: () => handleLinkClick('/machines', 'all'),
+                },
+                {
+                  key: 'financement',
+                  label: lang === 'ar' ? 'تمويل آلتي' : 'Financement',
+                  active: isPathActive('/financement'),
+                  onClick: () => handleLinkClick('/financement'),
                 },
                 {
                   key: 'contact',

@@ -501,6 +501,8 @@ export function HomeSections({
       {/* 5. INDUSTRIAL B2B PROOF & TECHNICAL FAQ */}
       <section className="bg-[#F8F9FA] py-20 lg:py-28">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          {SITE_CONFIG.features.caseStudies && (
+            <>
           {/* Case Studies */}
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-medium text-[#C2410C] mb-2">
@@ -567,6 +569,8 @@ export function HomeSections({
               </article>
             ))}
           </div>
+            </>
+          )}
 
           {/* Technical FAQ Accordion */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-16 border-t border-black/[0.08]">

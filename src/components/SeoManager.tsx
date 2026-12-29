@@ -78,6 +78,11 @@ export function SeoManager({
         lang === 'ar'
           ? `الإكسسوارات وخدمة ما بعد البيع — ${SITE_CONFIG.brandName}`
           : `Accessoires, Pièces & SAV Casablanca — ${SITE_CONFIG.brandName}`;
+    } else if (pathname === '/financement') {
+      title =
+        lang === 'ar'
+          ? `تمويل الآلات الصناعية — ${SITE_CONFIG.brandName}`
+          : `Financer ma machine — ${SITE_CONFIG.brandName}`;
     } else if (pathname === '/devis') {
       title =
         lang === 'ar'

@@ -46,6 +46,12 @@ export const SITE_CONFIG = {
   email: 'contact@marocgenerationindustrie.ma',
   priceMultiplier: PRICE_MULTIPLIER,
   warrantyMonths: 12,
+  features: {
+    // À activer seulement avec des témoignages réels et autorisés par les clients.
+    caseStudies: false,
+    // L'assistant a besoin d'un serveur (/api/assistant) absent du déploiement Vercel.
+    assistant: false,
+  },
   showroomHours: {
     fr: 'Lun – Ven : 08h30 – 18h30 · Sam : 09h00 – 14h00',
     ar: 'الإثنين – الجمعة: 08:30 – 18:30 · السبت: 09:00 – 14:00',

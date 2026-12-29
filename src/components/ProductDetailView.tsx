@@ -15,6 +15,7 @@ interface ProductDetailViewProps {
   onBack: () => void;
   onSelectMachine: (machine: Machine) => void;
   onOpenProforma: (machine: Machine) => void;
+  onFinance: (machine: Machine) => void;
   onNavigateShowroom: () => void;
 }
 
@@ -25,6 +26,7 @@ export function ProductDetailView({
   onSelectMachine,
   onOpenProforma,
   onNavigateShowroom,
+  onFinance,
 }: ProductDetailViewProps) {
   const t = TRANSLATIONS[lang];
   const priceText = formatPriceMAD(machine.basePriceMAD, lang);
@@ -150,6 +152,14 @@ export function ProductDetailView({
               >
                 <FileText className="w-4 h-4" />
                 <span>{t.productDetail.requestProforma}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onFinance(machine)}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold bg-white border border-black/15 text-[#0F1115] rounded-md hover:border-[#0F1115] transition-colors cursor-pointer"
+              >
+                {lang === 'ar' ? 'تمويل هذه الآلة' : 'Financer cette machine'}
               </button>
 
               <a

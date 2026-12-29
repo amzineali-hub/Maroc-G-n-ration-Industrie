@@ -15,7 +15,7 @@ import {
   trackEvent,
   type Lang,
 } from '../config/siteConfig';
-import { MACHINES, type Machine } from '../data/catalog';
+import { MACHINES, MACHINE_CATEGORIES, type Machine } from '../data/catalog';
 import { TRANSLATIONS } from '../data/translations';
 
 interface ProformaModalProps {
@@ -154,6 +154,7 @@ export function ProformaModal({
       1000 + Math.random() * 9000
     )}`;
     setSubmittedRef(ref);
+    window.open(buildWhatsAppUrl(buildWhatsappMessage(ref)), '_blank', 'noopener,noreferrer');
 
     trackEvent('proforma_submitted', {
       lang,
@@ -243,10 +244,14 @@ export function ProformaModal({
             onChange={(e) => setSelectedId(e.target.value)}
             className="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2.5 text-sm font-medium text-white outline-none focus:border-[#FACC15]"
           >
-            {MACHINES.map((m) => (
-              <option key={m.id} value={m.id} className="bg-[#0F1115] text-white">
-                {m.name[lang]} — {formatPriceMAD(m.basePriceMAD, lang)}
-              </option>
+            {MACHINE_CATEGORIES.map((cat) => (
+              <optgroup key={cat.id} label={cat.label[lang]} className="bg-[#0F1115] text-white">
+                {MACHINES.filter((m) => m.category === cat.id).map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.name[lang]} — {formatPriceMAD(m.basePriceMAD, lang)}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

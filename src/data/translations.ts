@@ -258,9 +258,9 @@ export const TRANSLATIONS: Record<
       machineLabel: 'Gamme souhaitée',
       dateLabel: 'Date souhaitée',
       submitBtn: 'Confirmer le rendez-vous',
-      successTitle: 'Rendez-vous enregistré',
+      successTitle: 'Dernière étape : envoyez votre demande',
       successBody:
-        'Un ingénieur Maroc Génération Industrie à Casablanca vous confirme votre créneau sous 2 heures ouvrées.',
+        'Votre demande nous parvient seulement quand vous envoyez le message WhatsApp. Nous confirmons ensuite le créneau.',
     },
     proof: {
       kicker: 'Preuves Industrielles B2B',
@@ -342,7 +342,7 @@ export const TRANSLATIONS: Record<
       printSummary: 'Imprimer / Enregistrer en PDF',
       readyTitle: 'Proforma pré-établi prêt à transmettre',
       readySubtitle:
-        'Récapitulatif officiel Maroc Génération Industrie — Casablanca, Maroc',
+        'Pour que nous le recevions, envoyez ce récapitulatif sur WhatsApp.',
       refPrefix: 'MGI-PF',
       validity: 'Validité indicative : 15 jours · Garantie 12 mois incluse',
       newQuote: 'Modifier les informations',
@@ -479,9 +479,9 @@ export const TRANSLATIONS: Record<
       machineLabel: 'الآلة المطلوبة',
       dateLabel: 'التاريخ المفضل',
       submitBtn: 'تأكيد الموعد',
-      successTitle: 'تم تسجيل الموعد بنجاح',
+      successTitle: 'خطوة أخيرة: أرسلوا طلبكم',
       successBody:
-        'سيتواصل معكم مهندس Maroc Génération Industrie بالدار البيضاء لتأكيد التوقيت خلال ساعتين.',
+        'لا يصلنا طلبكم إلا بعد إرسال رسالة واتساب. سنؤكد لكم الموعد بعد ذلك.',
     },
     proof: {
       kicker: 'نتائج صناعية ميدانية B2B',
@@ -562,7 +562,7 @@ export const TRANSLATIONS: Record<
       sendWhatsapp: 'إرسال عبر واتساب (+212 719-242064)',
       printSummary: 'طباعة / حفظ كـ PDF',
       readyTitle: 'ملخص الفاتورة الأولية جاهز للإرسال',
-      readySubtitle: 'Maroc Génération Industrie — الدار البيضاء، المغرب',
+      readySubtitle: 'لكي يصلنا هذا الملخص، أرسلوه عبر واتساب.',
       refPrefix: 'MGI-PF',
       validity: 'صلاحية العرض: 15 يوماً · ضمان 12 شهراً شامل',
       newQuote: 'تعديل البيانات',

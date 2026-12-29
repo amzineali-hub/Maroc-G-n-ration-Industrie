@@ -169,6 +169,18 @@ export function Footer({ lang, onNavigate, onOpenQuote }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/financement"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/financement');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  {lang === 'ar' ? 'تمويل آلتي' : 'Financer ma machine'}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/devis"
                   onClick={(e) => {
                     e.preventDefault();

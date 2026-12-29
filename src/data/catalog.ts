@@ -5,6 +5,7 @@ import {
   IMPORTED_NEWS,
   IMPORTED_VECTORS,
 } from './importedArticles';
+import { HIDDEN_SKUS, PRICE_TO_CHECK_SKUS } from './hiddenProducts';
 
 export type MachineCategory =
   | 'cnc-router'
@@ -209,7 +210,9 @@ export const MACHINE_CATEGORIES: Array<{
   },
 ];
 
-export const MACHINES: Machine[] = IMPORTED_MACHINES;
+export const MACHINES: Machine[] = IMPORTED_MACHINES.filter((m) => !HIDDEN_SKUS.has(m.sku)).map(
+  (m) => (PRICE_TO_CHECK_SKUS.has(m.sku) ? { ...m, basePriceMAD: null } : m)
+);
 
 const _LEGACY_PLACEHOLDER_MACHINES: Machine[] = [
   {
@@ -1036,8 +1039,8 @@ export const CNC_NEWS_ARTICLES: CncNewsArticle[] = [
     readTime: { fr: '4 min de lecture', ar: '4 دقائق قراءة' },
     tag: { fr: 'Financement B2B', ar: 'تمويل المقاولات' },
     title: {
-      fr: 'Financer votre machine CNC ou Fiber Laser par Leasing & Maroc PME',
-      ar: 'تمويل آلات CNC وليزر الفايبر عبر الإيجار التمويلي ودعم المقاولات',
+      fr: 'Financer votre machine CNC ou Fiber Laser par Leasing ou financement participatif',
+      ar: 'تمويل آلات CNC وليزر الفايبر عبر الإيجار التمويلي أو التمويل التشاركي',
     },
     excerpt: {
       fr: 'Comment préparer un dossier proforma accepté rapidement par les banques et sociétés de crédit-bail au Maroc.',
@@ -1273,8 +1276,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       ar: 'ما هي طرق الأداء وحلول التمويل المتاحة للمقاولات؟',
     },
     answer: {
-      fr: 'Nous émettons des devis proforma conformes aux dossiers de financement bancaire, crédit-bail (leasing industriel) et programmes d’appui PME / Maroc PME. Paiement possible par virement bancaire, chèque certifié ou financement leasing partenaire.',
-      ar: 'نصـدر فواتير أولية (Proforma) مطابقة لملفات التمويل البنكي، الإيجار التمويلي (Leasing) وبرامج دعم المقاولات. يمكن الأداء عبر التحويل البنكي، الشيك المصدق أو التمويل البنكي.',
+      fr: 'Nous émettons des devis proforma conformes aux dossiers de financement bancaire, crédit-bail (leasing industriel) et programmes d’appui aux PME. Paiement par virement bancaire, chèque certifié ou via l’organisme de financement de votre choix. Voir la page « Financer ma machine ».',
+      ar: 'نصـدر فواتير أولية (Proforma) مطابقة لملفات التمويل البنكي، الإيجار التمويلي (Leasing) وبرامج دعم المقاولات. يمكن الأداء عبر التحويل البنكي، الشيك المصدق أو التمويل البنكي. انظروا صفحة «تمويل آلتي».',
     },
   },
 ];

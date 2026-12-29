@@ -350,7 +350,7 @@ export function AccessoriesView({ lang }: { lang: Lang }) {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 p-1 bg-white border border-black/[0.08] rounded-md mb-8 overflow-x-auto">
+        <div className="inline-flex max-w-full items-center gap-1 p-1 bg-white border border-black/[0.08] rounded-md mb-8 overflow-x-auto">
           {(
             [
               ['all', t.accessoriesPage.all],

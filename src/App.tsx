@@ -21,6 +21,7 @@ import {
   CncNewsPageView,
   OccasionPageView,
 } from './components/ExtraPagesView';
+import { FinancingView } from './components/FinancingView';
 import { ProformaModal } from './components/ProformaModal';
 import { AssistantWidget } from './components/AssistantWidget';
 import { PromoBadge } from './components/PromoBadge';
@@ -43,6 +44,7 @@ export default function App() {
   const [catalogCategory, setCatalogCategory] = useState<CatalogFilterCategory>('all');
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteMachine, setQuoteMachine] = useState<Machine | null>(null);
+  const [financeMachine, setFinanceMachine] = useState<Machine | null>(null);
   const [vectorsNoIndex, setVectorsNoIndex] = useState<boolean>(
     SITE_CONFIG.seoDefaults.vectorsNoIndexDefault
   );
@@ -107,6 +109,10 @@ export default function App() {
           onSelectMachine={handleViewMachine}
           onOpenProforma={(m) => handleOpenProforma(m)}
           onNavigateShowroom={() => navigate('/showroom-casablanca')}
+          onFinance={(m) => {
+            setFinanceMachine(m);
+            navigate('/financement');
+          }}
         />
       );
     }
@@ -134,6 +140,15 @@ export default function App() {
         );
       case '/showroom-casablanca':
         return <ShowroomPageView lang={lang} />;
+      case '/financement':
+        return (
+          <FinancingView
+            key={financeMachine?.id || 'general'}
+            lang={lang}
+            machine={financeMachine}
+            onOpenProforma={handleOpenProforma}
+          />
+        );
       case '/devis':
         return (
           <ProformaModal
@@ -223,10 +238,9 @@ export default function App() {
         onOpenQuote={() => handleOpenProforma(null)}
       />
 
-      <AssistantWidget
-        lang={lang}
-        onOpenQuote={() => handleOpenProforma(null)}
-      />
+      {SITE_CONFIG.features.assistant && (
+        <AssistantWidget lang={lang} onOpenQuote={() => handleOpenProforma(null)} />
+      )}
     </div>
   );
 }

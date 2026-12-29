@@ -35,6 +35,7 @@ export function ShowroomSection({ lang }: ShowroomSectionProps) {
     }
     setError('');
     setSubmitted(true);
+    window.open(buildWhatsAppUrl(whatsappBookingText), '_blank', 'noopener,noreferrer');
     trackEvent('showroom_booking', {
       city: 'Casablanca',
       company: company.trim() || 'N/A',
