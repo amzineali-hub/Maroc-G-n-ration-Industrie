@@ -8,6 +8,8 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
+  Mail,
+  Facebook,
 } from 'lucide-react';
 import {
   SITE_CONFIG,
@@ -471,6 +473,24 @@ export function ContactPageView({
               <MessageCircle className="w-4 h-4" />
               <span>{t.contactPage.whatsappInstant}</span>
             </a>
+            <div className="pt-1 space-y-2 text-sm text-[#525A66]">
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="flex items-center gap-2 hover:text-[#C2410C] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <span dir="ltr" className="break-all">{SITE_CONFIG.email}</span>
+              </a>
+              <a
+                href={SITE_CONFIG.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-[#C2410C] transition-colors"
+              >
+                <Facebook className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <span>{lang === 'ar' ? 'صفحتنا على فيسبوك' : 'Notre page Facebook'}</span>
+              </a>
+            </div>
           </div>
 
           <div className="bg-white border border-black/[0.08] rounded-lg p-6 space-y-4">

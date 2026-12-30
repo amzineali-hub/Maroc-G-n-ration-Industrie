@@ -1,4 +1,4 @@
-import { MapPin, Phone, Clock, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, MessageCircle, Mail, Facebook } from 'lucide-react';
 import {
   SITE_CONFIG,
   buildWhatsAppUrl,
@@ -212,6 +212,27 @@ export function Footer({ lang, onNavigate, onOpenQuote }: FooterProps) {
                 dir="ltr"
               >
                 {SITE_CONFIG.phoneDisplay}
+              </a>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-[#FACC15] shrink-0" />
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="hover:text-[#FACC15] transition-colors break-all"
+                dir="ltr"
+              >
+                {SITE_CONFIG.email}
+              </a>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Facebook className="w-4 h-4 text-[#FACC15] shrink-0" />
+              <a
+                href={SITE_CONFIG.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#FACC15] transition-colors"
+              >
+                {lang === 'ar' ? 'صفحتنا على فيسبوك' : 'Notre page Facebook'}
               </a>
             </div>
             <div className="flex items-start gap-2.5">

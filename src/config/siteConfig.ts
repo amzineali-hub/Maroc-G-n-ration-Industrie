@@ -44,6 +44,7 @@ export const SITE_CONFIG = {
   whatsappNumber: '212719242064',
   whatsappBaseUrl: 'https://wa.me/212719242064',
   email: 'industriegeneration@gmail.com',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61598002632194',
   priceMultiplier: PRICE_MULTIPLIER,
   warrantyMonths: 12,
   features: {
@@ -141,6 +142,7 @@ export function buildOrganizationJsonLd(lang: Lang, origin: string) {
     url: origin,
     telephone: SITE_CONFIG.phoneDisplay,
     email: SITE_CONFIG.email,
+    sameAs: [SITE_CONFIG.facebookUrl],
     description: SITE_CONFIG.seoDefaults[lang].description,
     address: {
       '@type': 'PostalAddress',
