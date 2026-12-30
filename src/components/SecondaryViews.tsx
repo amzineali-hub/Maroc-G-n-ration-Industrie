@@ -8,8 +8,6 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
-  Mail,
-  Facebook,
 } from 'lucide-react';
 import {
   SITE_CONFIG,
@@ -478,7 +476,7 @@ export function ContactPageView({
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="flex items-center gap-2 hover:text-[#C2410C] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <img src="/icons/gmail.svg" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span dir="ltr" className="break-all">{SITE_CONFIG.email}</span>
               </a>
               <a
@@ -487,7 +485,7 @@ export function ContactPageView({
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-[#C2410C] transition-colors"
               >
-                <Facebook className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <img src="/icons/facebook.svg" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>{lang === 'ar' ? 'صفحتنا على فيسبوك' : 'Notre page Facebook'}</span>
               </a>
             </div>
