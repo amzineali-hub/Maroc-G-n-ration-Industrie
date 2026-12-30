@@ -145,7 +145,7 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={() => onFinance(machine)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold bg-white border border-black/15 text-[#0F1115] rounded-md hover:border-[#0F1115] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold bg-[#1D4ED8] text-white rounded-md hover:bg-[#1E40AF] transition-colors cursor-pointer"
               >
                 {lang === 'ar' ? 'تمويل هذه الآلة' : 'Financer cette machine'}
               </button>
