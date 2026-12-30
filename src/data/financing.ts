@@ -19,6 +19,7 @@ export interface FinancingOption {
   title: Record<Lang, string>;
   detail: Record<Lang, string>;
   matches: (p: FinancingProfile) => boolean;
+  links?: { label: string; url: string }[];
 }
 
 export const FINANCING_OPTIONS: FinancingOption[] = [
@@ -29,6 +30,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'L’Office du Développement de la Coopération accompagne et oriente les coopératives, via ses délégations régionales. Il a signé en 2026 une convention avec JAIDA, société de financement de l’économie sociale, pour l’accès des coopératives au financement.',
       ar: 'يواكب مكتب تنمية التعاون التعاونيات ويوجهها عبر مندوبياته الجهوية. وقد وقع سنة 2026 اتفاقية مع «جيدة»، وهي شركة تمويل للاقتصاد الاجتماعي، لتيسير ولوج التعاونيات إلى التمويل.',
     },
+    links: [{ label: 'ODCO', url: 'https://www.odco.gov.ma' }],
     matches: (p) => p.holder === 'cooperative',
   },
   {
@@ -38,6 +40,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'Jusqu’à 200 000 DH par projet, soit 90 % du coût, pour des coopératives majoritairement féminines ou intégrant des jeunes (18 à 45 ans, sans emploi ni soutien public antérieur). Selon les appels à projets de votre province.',
       ar: 'حتى 200.000 درهم للمشروع، أي 90% من الكلفة، للتعاونيات ذات الأغلبية النسائية أو التي تضم شبابا (18 إلى 45 سنة، دون شغل ودون دعم عمومي سابق). حسب طلبات المشاريع بإقليمكم.',
     },
+    links: [{ label: 'INDH', url: 'https://www.indh.ma' }],
     matches: (p) => p.holder === 'cooperative' && p.amount <= 222_000,
   },
   {
@@ -47,6 +50,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'Jusqu’à 100 000 DH, au plus 90 % du coût, pour les 18 à 45 ans sans emploi ni soutien public antérieur, avec une activité de 12 mois au plus. Selon les appels à projets de votre province.',
       ar: 'حتى 100.000 درهم وفي حدود 90% من الكلفة، للشباب من 18 إلى 45 سنة دون شغل ودون دعم عمومي سابق، ونشاط لا يتجاوز 12 شهرا. حسب طلبات المشاريع بإقليمكم.',
     },
+    links: [{ label: 'INDH', url: 'https://www.indh.ma' }],
     matches: (p) => (p.holder === 'new' || p.holder === 'auto') && p.amount <= 111_000,
   },
   {
@@ -65,6 +69,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'En Mourabaha, la banque achète le matériel puis vous le revend avec une marge connue, payable par échéances. L’Ijara est une formule de location. À demander à Al Akhdar Bank, Umnia Bank, Bank Assafa, Bank Al Yousr ou Bank Al Karam, en vérifiant que la machine est éligible.',
       ar: 'في صيغة المرابحة، يشتري البنك المعدات ثم يبيعها لكم بهامش ربح معلوم يؤدى على أقساط. أما الإجارة فهي صيغة كراء. استفسروا لدى الأخضر بنك أو أمنية بنك أو بنك الصفاء أو بنك اليسر أو بنك الكرم، مع التأكد من أهلية الآلة.',
     },
+    links: [{ label: 'Al Akhdar Bank', url: 'https://www.alakhdarbank.ma' }, { label: 'Bank Assafa', url: 'https://www.bankassafa.com' }],
     matches: () => true,
   },
   {
@@ -92,6 +97,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'Tamwilcom garantit 80 % du prêt bancaire, jusqu’à 1,2 MDH, pour les entreprises de moins de 5 ans au CA HT de 10 MDH au plus.',
       ar: 'تضمن «تمويلكم» 80% من القرض البنكي في حدود 1.2 مليون درهم، للمقاولات التي يقل عمرها عن 5 سنوات ولا يتجاوز رقم معاملاتها 10 ملايين درهم دون رسوم.',
     },
+    links: [{ label: 'Tamwilcom', url: 'https://www.tamwilcom.ma' }],
     matches: (p) =>
       p.holder !== 'cooperative' && p.youngCompany && p.smallRevenue && p.amount <= 1_200_000,
   },
@@ -102,6 +108,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'Au-delà de 1 MDH, Tamwilcom garantit 60 % des crédits d’investissement et des leasings à moyen et long terme.',
       ar: 'فوق مليون درهم، تضمن «تمويلكم» 60% من قروض الاستثمار وعقود الليزينغ المتوسطة والطويلة المدى.',
     },
+    links: [{ label: 'Tamwilcom', url: 'https://www.tamwilcom.ma' }],
     matches: (p) => (p.holder === 'company' || p.holder === 'new') && p.amount > 1_000_000,
   },
   {
@@ -111,6 +118,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
       fr: 'Prime pouvant atteindre 30 % pour un projet de 1 à 50 MDH, avec au moins 10 % de fonds propres et des critères d’emploi. Dépôt auprès du CRI.',
       ar: 'منحة قد تصل إلى 30% لمشروع بين مليون و50 مليون درهم، مع 10% على الأقل من الأموال الذاتية وشروط للتشغيل. يودع الملف لدى المركز الجهوي للاستثمار.',
     },
+    links: [{ label: 'CRI Invest', url: 'https://www.cri-invest.ma' }, { label: 'CRI Casablanca-Settat', url: 'https://casainvest.ma' }],
     matches: (p) =>
       (p.holder === 'company' || p.holder === 'new') && p.amount >= 1_000_000 && p.amount <= 50_000_000,
   },
