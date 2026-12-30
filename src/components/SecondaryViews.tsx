@@ -453,8 +453,9 @@ export function ContactPageView({
               href={SITE_CONFIG.phoneHref}
               onClick={() => trackEvent('phone_click', { source: 'contact_page' })}
               dir="ltr"
-              className="block font-mono text-2xl font-semibold text-[#0F1115] hover:text-[#C2410C] transition-colors"
+              className="flex items-center gap-2.5 font-mono text-2xl font-semibold text-[#0F1115] hover:text-[#C2410C] transition-colors"
             >
+              <img src="/icons/whatsapp.svg" alt="WhatsApp" className="w-7 h-7 object-contain shrink-0" />
               {SITE_CONFIG.phoneDisplay}
             </a>
             <a

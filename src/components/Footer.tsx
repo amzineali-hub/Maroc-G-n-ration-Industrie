@@ -1,4 +1,4 @@
-import { MapPin, Phone, Clock, MessageCircle } from 'lucide-react';
+import { MapPin, Clock, MessageCircle } from 'lucide-react';
 import {
   SITE_CONFIG,
   buildWhatsAppUrl,
@@ -204,7 +204,7 @@ export function Footer({ lang, onNavigate, onOpenQuote }: FooterProps) {
               <span>{SITE_CONFIG.address[lang]}</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-[#FACC15] shrink-0" />
+              <img src="/icons/whatsapp.svg" alt="WhatsApp" className="w-4 h-4 object-contain shrink-0" />
               <a
                 href={SITE_CONFIG.phoneHref}
                 onClick={() => trackEvent('phone_click', { source: 'footer' })}
