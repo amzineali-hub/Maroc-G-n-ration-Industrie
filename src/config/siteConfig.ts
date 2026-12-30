@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
   phoneHref: 'tel:+212719242064',
   whatsappNumber: '212719242064',
   whatsappBaseUrl: 'https://wa.me/212719242064',
-  email: 'contact@marocgenerationindustrie.ma',
+  email: 'industriegeneration@gmail.com',
   priceMultiplier: PRICE_MULTIPLIER,
   warrantyMonths: 12,
   features: {
