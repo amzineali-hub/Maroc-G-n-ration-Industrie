@@ -151,7 +151,7 @@ export function FinancingView({ lang, machine, onOpenProforma }: FinancingViewPr
               {o.links && (
                 <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   {o.links.map((l) => (
-                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-[13px] font-semibold underline">
+                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-[13px] font-bold text-blue-700 underline hover:text-blue-900">
                       {l.label} ↗
                     </a>
                   ))}
