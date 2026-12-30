@@ -9,6 +9,7 @@ import { MACHINE_CATEGORIES, MACHINES, type Machine } from '../data/catalog';
 import { TRANSLATIONS } from '../data/translations';
 import { MachineCard } from './MachineCard';
 
+import { ProductPhotos } from './ProductPhotos';
 interface ProductDetailViewProps {
   machine: Machine;
   lang: Lang;
@@ -58,22 +59,7 @@ export function ProductDetailView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
           {/* Left Sticky Gallery */}
           <div className="lg:col-span-7 lg:sticky lg:top-48 space-y-6">
-            <div className="aspect-[4/3] bg-white border border-black/[0.08] rounded-lg overflow-hidden">
-              <img
-                src={machine.image}
-                alt={machine.name[lang]}
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  if (
-                    machine.fallbackImage &&
-                    e.currentTarget.src !== machine.fallbackImage
-                  ) {
-                    e.currentTarget.src = machine.fallbackImage;
-                  }
-                }}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <ProductPhotos key={machine.id} machine={machine} alt={machine.name[lang]} />
 
             {/* Technical Specs Table */}
             {machine.technicalSpecs.length > 0 && (
