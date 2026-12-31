@@ -22,7 +22,8 @@ import {
   OccasionPageView,
 } from './components/ExtraPagesView';
 import { FinancingView } from './components/FinancingView';
-import { ProformaModal } from './components/ProformaModal';
+import { QuoteRequestView } from './components/QuoteRequestView';
+import { addMachineToQuote } from './config/quoteCart';
 import { AssistantWidget } from './components/AssistantWidget';
 import { PromoBadge } from './components/PromoBadge';
 import { Footer } from './components/Footer';
@@ -42,8 +43,6 @@ export default function App() {
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
   const [catalogCategory, setCatalogCategory] = useState<CatalogFilterCategory>('all');
-  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
-  const [quoteMachine, setQuoteMachine] = useState<Machine | null>(null);
   const [financeMachine, setFinanceMachine] = useState<Machine | null>(null);
   const [vectorsNoIndex, setVectorsNoIndex] = useState<boolean>(
     SITE_CONFIG.seoDefaults.vectorsNoIndexDefault
@@ -87,13 +86,13 @@ export default function App() {
   );
 
   const handleOpenProforma = useCallback((machine?: Machine | null) => {
-    setQuoteMachine(machine || null);
-    setQuoteModalOpen(true);
+    if (machine) addMachineToQuote(machine.id);
+    navigate('/devis');
     trackEvent('quote_modal_open', {
       machineId: machine?.id || 'general',
       machineSku: machine?.sku || 'general',
     });
-  }, []);
+  }, [navigate]);
 
   const activeMachine = pathname.startsWith('/machines/')
     ? MACHINES.find((m) => `/machines/${m.slug}` === pathname) || null
@@ -150,15 +149,7 @@ export default function App() {
           />
         );
       case '/devis':
-        return (
-          <ProformaModal
-            open
-            inlinePage
-            lang={lang}
-            initialMachine={quoteMachine}
-            onClose={() => navigate('/')}
-          />
-        );
+        return <QuoteRequestView lang={lang} onNavigate={navigate} />;
       case '/occasion':
         return (
           <OccasionPageView
@@ -224,13 +215,6 @@ export default function App() {
         lang={lang}
         onNavigate={navigate}
         onOpenQuote={() => handleOpenProforma(null)}
-      />
-
-      <ProformaModal
-        open={quoteModalOpen}
-        lang={lang}
-        initialMachine={quoteMachine}
-        onClose={() => setQuoteModalOpen(false)}
       />
 
       <PromoBadge

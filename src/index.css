@@ -54,25 +54,73 @@
   }
 }
 
+/* Demande de devis : seul le récapitulatif est imprimé. */
+#proforma-printable {
+  display: none;
+}
 @media print {
-  body * {
-    visibility: hidden !important;
+  body:has(> #proforma-printable) > *:not(#proforma-printable) {
+    display: none !important;
   }
-  #proforma-printable,
-  #proforma-printable * {
-    visibility: visible !important;
+  body:has(> #proforma-printable) {
+    background: #ffffff !important;
   }
   #proforma-printable {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    background: #ffffff !important;
-    color: #0F1115 !important;
-    padding: 32px !important;
-    box-shadow: none !important;
-    border: none !important;
-    overflow: visible !important;
+    display: block;
+    color: #0F1115;
+    font-size: 12px;
+    padding: 16px;
+  }
+  #proforma-printable table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #proforma-printable th,
+  #proforma-printable td {
+    border: 1px solid #94A3B8;
+    padding: 6px 8px;
+    text-align: start;
+    vertical-align: top;
+  }
+  #proforma-printable tr,
+  #proforma-printable .pf-totals {
+    break-inside: avoid;
+  }
+  #proforma-printable .pf-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 3px solid #FACC15;
+    padding-bottom: 10px;
+  }
+  #proforma-printable h1 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  #proforma-printable .pf-client {
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 14px 0;
+  }
+  #proforma-printable th {
+    background: #FEF3C7 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #proforma-printable .pf-totals {
+    margin-top: 12px;
+    margin-inline-start: auto;
+    width: 280px;
+  }
+  #proforma-printable .pf-totals div {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+  }
+  #proforma-printable .pf-note {
+    margin-top: 16px;
+    font-size: 11px;
   }
 }
 
