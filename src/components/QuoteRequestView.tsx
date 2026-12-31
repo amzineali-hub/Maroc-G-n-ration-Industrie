@@ -40,7 +40,7 @@ const TEXT = {
     qty: 'Quantité', remove: 'Retirer',
     name: 'Nom et prénom *', company: 'Société / coopérative / atelier', phone: 'Téléphone / WhatsApp *',
     email: 'E-mail', city: 'Ville de livraison', type: 'Vous êtes', sector: "Secteur d'activité",
-    ice: 'ICE (si disponible)', choose: 'Choisir…',
+    ice: 'ICE (si disponible)', 
     financing: 'Je souhaite être accompagné pour le financement',
     notes: 'Besoins particuliers (matériaux, épaisseurs, délai, installation…)',
     subtotal: 'Sous-total', discount: 'Remise 10 %', total: 'Total estimatif',
@@ -66,7 +66,7 @@ const TEXT = {
     qty: 'الكمية', remove: 'حذف',
     name: 'الاسم الكامل *', company: 'الشركة / التعاونية / الورشة', phone: 'الهاتف / الواتساب *',
     email: 'البريد الإلكتروني', city: 'مدينة التوصيل', type: 'صفتكم', sector: 'قطاع النشاط',
-    ice: 'رقم ICE (إن وجد)', choose: 'اختاروا…',
+    ice: 'رقم ICE (إن وجد)', 
     financing: 'أرغب في المواكبة للحصول على التمويل',
     notes: 'حاجيات خاصة (المواد، السمك، الأجل، التركيب…)',
     subtotal: 'المجموع', discount: 'خصم 10%', total: 'المجموع التقديري',
@@ -94,7 +94,7 @@ function loadForm(): typeof EMPTY_FORM {
 const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const inputClass =
-  'mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-base sm:text-sm text-[#0F1115] placeholder:text-[#94A3B8] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20';
+  'mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-base text-[#0F1115] placeholder:text-[#94A3B8] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20';
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
@@ -105,6 +105,32 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
       </h2>
       {children}
     </section>
+  );
+}
+
+// Boutons plutôt qu'une liste déroulante : le texte de la liste native ne suit pas le zoom.
+function Choices({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  return (
+    <fieldset className="mb-5">
+      <legend className="mb-2 text-sm font-semibold text-[#334155]">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <button
+            key={o}
+            type="button"
+            aria-pressed={value === o}
+            onClick={() => onChange(value === o ? '' : o)}
+            className={`rounded-lg border-2 px-4 py-2.5 text-base font-semibold cursor-pointer ${
+              value === o
+                ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                : 'border-[#CBD5E1] bg-white text-[#0F1115] hover:border-[#1D4ED8]'
+            }`}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -351,48 +377,36 @@ export function QuoteRequestView({ lang, onNavigate }: { lang: Lang; onNavigate:
 
           <Step n={2} title={tx.s2}>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="text-xs font-semibold text-[#334155]">{tx.name}
+              <label className="text-sm font-semibold text-[#334155]">{tx.name}
                 <input value={form.name} onChange={set('name')} autoComplete="name" className={inputClass} />
               </label>
-              <label className="text-xs font-semibold text-[#334155]">{tx.phone}
+              <label className="text-sm font-semibold text-[#334155]">{tx.phone}
                 <input type="tel" dir="ltr" value={form.phone} onChange={set('phone')} autoComplete="tel" placeholder="+212 6XX-XXXXXX" className={inputClass} />
               </label>
-              <label className="text-xs font-semibold text-[#334155]">{tx.company}
+              <label className="text-sm font-semibold text-[#334155]">{tx.company}
                 <input value={form.company} onChange={set('company')} autoComplete="organization" className={inputClass} />
               </label>
-              <label className="text-xs font-semibold text-[#334155]">{tx.email}
+              <label className="text-sm font-semibold text-[#334155]">{tx.email}
                 <input type="email" dir="ltr" value={form.email} onChange={set('email')} autoComplete="email" className={inputClass} />
               </label>
-              <label className="text-xs font-semibold text-[#334155]">{tx.city}
+              <label className="text-sm font-semibold text-[#334155]">{tx.city}
                 <input list="mgi-cities" value={form.city} onChange={set('city')} className={inputClass} />
                 <datalist id="mgi-cities">{CITIES.map((c) => <option key={c} value={c} />)}</datalist>
               </label>
-              <label className="text-xs font-semibold text-[#334155]">{tx.ice}
+              <label className="text-sm font-semibold text-[#334155]">{tx.ice}
                 <input dir="ltr" inputMode="numeric" value={form.ice} onChange={set('ice')} className={inputClass} />
               </label>
             </div>
           </Step>
 
           <Step n={3} title={tx.s3}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="text-xs font-semibold text-[#334155]">{tx.type}
-                <select value={form.type} onChange={set('type')} className={inputClass}>
-                  <option value="">{tx.choose}</option>
-                  {CLIENT_TYPES.map((c) => <option key={c.fr} value={c[lang]}>{c[lang]}</option>)}
-                </select>
-              </label>
-              <label className="text-xs font-semibold text-[#334155]">{tx.sector}
-                <select value={form.sector} onChange={set('sector')} className={inputClass}>
-                  <option value="">{tx.choose}</option>
-                  {t.proforma.sectors.map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
-              </label>
-            </div>
+            <Choices label={tx.type} options={CLIENT_TYPES.map((c) => c[lang])} value={form.type} onChange={(type) => setForm((f) => ({ ...f, type }))} />
+            <Choices label={tx.sector} options={t.proforma.sectors} value={form.sector} onChange={(sector) => setForm((f) => ({ ...f, sector }))} />
             <label className="mt-4 flex items-center gap-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] p-3 text-sm font-semibold text-[#1E3A8A] cursor-pointer">
               <input type="checkbox" checked={form.financing} onChange={(e) => setForm((f) => ({ ...f, financing: e.target.checked }))} className="h-5 w-5 accent-[#1D4ED8]" />
               {tx.financing}
             </label>
-            <label className="mt-4 block text-xs font-semibold text-[#334155]">{tx.notes}
+            <label className="mt-4 block text-sm font-semibold text-[#334155]">{tx.notes}
               <textarea rows={3} value={form.notes} onChange={set('notes')} className={inputClass} />
             </label>
           </Step>
